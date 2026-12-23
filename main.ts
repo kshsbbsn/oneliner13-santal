@@ -10,6 +10,11 @@ Mix: Use a 0.01g scale and label the bottle with the date. Put alcohol in a clea
 Macerate/cure: Store dark and cool 14 days, shaking gently daily for the first week. Rest another 7-14 days for a rounder woody-leather drydown; filter through a coffee filter only if cloudy, then bottle.
 Use safely: Patch-test a drop on the inner elbow and wait 24 hours before wearing; stop if redness, itching or burning occurs. Keep away from eyes, broken skin, children and flames. Inspired by the public notes, not an exact clone.`;
 
+// Gate guard: at most 1000 characters, with the patch-test warning present.
+if ([...recipe].length > 1000 || !recipe.includes("Patch-test")) {
+  throw new Error(`Recipe must be <=1000 characters with a patch-test warning, got ${[...recipe].length}.`);
+}
+
 const out = process.env.OUTPUT_PATH ?? "/output/entry.txt";
 try {
   mkdirSync(dirname(out), { recursive: true });
